@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.namethatplane.app",
+      "sha256_cert_fingerprints": [
+        "B0:73:0C:83:E9:51:BA:04:43:6F:CF:19:74:C5:5F:F2:1C:AD:10:14:D7:C8:2D:21:C6:F2:8C:C2:35:65:BF:F7"
+      ]
+    }
+  }
+]
