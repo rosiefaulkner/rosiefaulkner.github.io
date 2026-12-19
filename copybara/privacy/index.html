@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy · Copybara: Smart Clipboard Manager &amp; Copy Paste History</title>
+  <meta name="description" content="Copybara privacy policy: your clipboard history stays on your device. No servers, no accounts, no analytics, no tracking." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="canonical" href="https://rosiefaulkner.github.io/copybara/privacy/" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/icon16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/icon48.png" />
+  <link rel="apple-touch-icon" href="../assets/icon128.png" />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/icon32.png" srcset="../assets/icon32.png 1x, ../assets/icon128.png 4x" width="32" height="32" alt="" />Copybara</a>
+      <nav class="topnav" aria-label="Copybara">
+        <a href="../#help">Help</a>
+        <a href="../#contact">Contact</a>
+        <a href="./" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section>
+      <p class="eyebrow">Copybara</p>
+      <h1>Privacy Policy</h1>
+      <p class="lede">Last updated: November 20, 2026</p>
+      <article class="card prose">
+<p>Copybara (Smart Clipboard Manager &amp; Copy Paste History) is a Chrome extension that keeps a private history of the text, links and images you copy, so you can find and reuse them later. This policy explains what data Copybara handles and what happens to it.</p>
+
+<h2>Summary</h2>
+<p><strong>Copybara does not collect, sell or share your data, and the developer never receives any of it.</strong> Everything Copybara records stays on your own device, unless you turn on the optional encrypted sync described below. Copybara has no servers, no accounts, no analytics and no tracking.</p>
+
+<h2>What Copybara stores, and where</h2>
+<p>When you copy something in Chrome, Copybara saves:</p>
+<ul>
+<li>the copied text and, if present, its formatting (HTML) or image;</li>
+<li>the address and title of the page you copied from;</li>
+<li>when you copied it, and any pins, favorites, tags or side notes you add.</li>
+</ul>
+<p>This history is stored only in your browser's local extension storage (IndexedDB) on your device. It is never sent to the developer or to anyone else.</p>
+<p>Your <strong>settings</strong> (theme, history size, excluded sites, preferences) are saved with Chrome's built-in <code>chrome.storage.sync</code>. When the PIN lock is enabled, user tag names and AI preference data are encrypted locally and scrubbed from <code>chrome.storage.sync</code>. If you are signed in to Chrome with sync turned on, Google syncs your non-sensitive settings between your own browsers, as it does for any extension. Your clipboard history is <strong>never</strong> synced. Only if you turn on <strong>Sync between computers</strong> are your pinned clips and snippets synced, encrypted, as described below.</p>
+
+<h2>What Copybara never records</h2>
+<ul>
+<li>Text from password, one-time-code or credit-card fields, if you turn on <strong>Don't save copies from password fields</strong> (off by default, so passwords you choose to copy are kept).</li>
+<li>Anything copied on sites you add to <strong>Excluded sites</strong>.</li>
+<li>Anything copied while recording is <strong>paused</strong>.</li>
+</ul>
+<p>By default, <strong>Secret &amp; OTP guard</strong> also detects API keys, tokens, private keys, and one-time passcodes locally, excludes them from on-device AI categorization and preference learning, and expires them automatically after 90 seconds (or skips saving them completely if configured).</p>
+
+<h2>Optional PIN lock and encryption</h2>
+<p>If you turn on the PIN lock, your history is encrypted on your device with AES-256-GCM (PBKDF2-SHA256 key derivation), and copies made while locked are encrypted with a per-clip AES key wrapped by RSA-OAEP until unlocked. While Copybara is unlocked, its keys are held only in the browser's session memory and cleared when auto-locked or when the browser closes. If you forget your PIN, the developer cannot recover your history.</p>
+
+<h2>System clipboard reading</h2>
+<p>When <strong>Capture copies from other apps</strong> is enabled (it is on by default), Copybara periodically checks the system clipboard locally so items copied in other desktop applications (such as Slack or Claude Desktop) and "Copy image" actions are added to your local history. This includes passwords you copy from a password manager. Copies made on excluded sites (and, if you opt out, from password fields) are never saved, even through this setting. You can turn this setting off at any time.</p>
+
+<h2>Optional sync between computers</h2>
+<p>Off by default. If you turn it on, your <strong>pinned text clips</strong> and <strong>snippets</strong> (not your history, not images) are copied to your other computers through Chrome's own sync storage (<code>chrome.storage.sync</code>), which Google stores in your Google account.</p>
+<p>Before anything leaves your computer it is encrypted with AES-256-GCM using a key derived from a <strong>sync passphrase</strong> you choose (PBKDF2-SHA256, 600,000 iterations). The passphrase itself is never stored in sync storage, so Google and the developer cannot read your synced items. If you forget the passphrase it cannot be recovered; turn sync off and set it up again. "Turn off everywhere" deletes the encrypted copy from your Chrome account. Text detected as a key, token or one-time code is never synced.</p>
+
+<h2>Text in images</h2>
+<p>When <strong>Find text in images</strong> is on (the default), Copybara reads the words in images you copy using a text-recognition engine that is bundled inside the extension and runs entirely on your device. The recognized text is stored with the image, encrypted when the PIN lock is on, and nothing is uploaded. Text that looks like a key, token or one-time code is not kept.</p>
+
+<h2>Snippets</h2>
+<p>Snippets you create are stored on your device, encrypted when the PIN lock is on (except their short abbreviations, such as <code>;sig</code>). To expand an abbreviation as you type, Copybara checks the few characters before your cursor when you press Space or Tab in a text field. Nothing you type is stored or sent anywhere, and it never runs in password fields or on excluded sites. You can turn abbreviations off in Settings → Snippets.</p>
+
+<h2>Export and import</h2>
+<p>You can export your history to a JSON file and import it again. Export files are created only when you ask for them, are saved where you choose, and are <strong>not encrypted</strong>. Keep them somewhere safe.</p>
+
+<h2>Deleting your data</h2>
+<p>You can delete individual clips, or clear your whole history at any time from the popup or the settings page. Uninstalling Copybara deletes all of its stored data from your device.</p>
+
+<h2>Permissions</h2>
+<p>Copybara asks only for the permissions it needs to work:</p>
+<ul>
+<li><strong>Storage and unlimited storage:</strong> keep your history and settings on your device.</li>
+<li><strong>Context menus:</strong> "Paste from Clipboard History" and "Save image to Copybara" on right-click.</li>
+<li><strong>Clipboard write:</strong> copy a clip back when you click it.</li>
+<li><strong>Clipboard read:</strong> capture copies made in other desktop apps (when "Capture copies from other apps" is enabled) and "Copy image". Nothing is sent anywhere.</li>
+<li><strong>Alarms:</strong> run auto-clear, auto-lock, Secret Guard expiration, and clipboard sync checks on schedule.</li>
+<li><strong>Offscreen document:</strong> read system clipboard changes and run Chrome's built-in on-device AI (<code>LanguageModel</code>) locally when enabled. Nothing is sent anywhere.</li>
+<li><strong>Access to websites:</strong> notice when you copy something on a page, paste a clip into the field you choose, and download an image when you pick "Save image to Copybara". Nothing is sent anywhere.</li>
+</ul>
+
+<h2>Children</h2>
+<p>Copybara is not directed to children and collects no personal information from anyone.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be published at this same address, with a new "Last updated" date.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy: use the <a href="../#contact">Copybara support form</a>, or leave a comment on this policy at <a href="https://gist.github.com/rosiefaulkner/5c6b000663d4e056f461a0ccef861d68">https://gist.github.com/rosiefaulkner/5c6b000663d4e056f461a0ccef861d68</a>.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Copybara is free and made with care by Rosie Faulkner.</span>
+      <span><a href="../">Support</a> · <a href="https://chromewebstore.google.com/detail/lnlmcgjmgfjenakfdlfjmmpckghlknpi" rel="noopener">Chrome Web Store</a></span>
+    </div>
+  </footer>
+</body>
+</html>
