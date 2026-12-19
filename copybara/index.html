@@ -133,16 +133,17 @@
       <h2 id="contact-title">Contact support</h2>
       <p class="section-lede">Found a bug, have a question or an idea? Tell me about it and I'll reply by email.</p>
 
-      <form class="card" id="support-form" action="https://formsubmit.co/rosie.faulkner.eng@gmail.com" method="POST" accept-charset="UTF-8">
-        <input type="hidden" name="_subject" id="subject" value="Copybara support request" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_next" value="https://rosiefaulkner.github.io/copybara/thanks/" />
+      <!-- Sent to a Google Apps Script web app that emails it to support (source: /_copybara-support/Code.gs). -->
+      <form class="card" id="support-form" action="PASTE_APPS_SCRIPT_URL_HERE" method="POST" accept-charset="UTF-8">
         <div class="honey" aria-hidden="true">
           <label for="honey">Leave this field empty</label>
           <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off" />
         </div>
 
-        <p class="form-status" id="form-status" role="alert" tabindex="-1" hidden></p>
+        <div class="form-status" id="form-status" role="alert" tabindex="-1" hidden>
+          <p id="form-status-text"></p>
+          <button type="button" class="btn" id="mailto-btn" hidden>Send it from my email app instead</button>
+        </div>
 
         <div class="form-grid">
           <div class="field">
@@ -185,7 +186,7 @@
         </div>
 
         <div class="form-foot">
-          <p>Your message is delivered by email through <a href="https://formsubmit.co/" rel="noopener">FormSubmit</a> and used only to reply to you.</p>
+          <p>Your message is emailed straight to me and used only to reply to you. Nothing is stored on this site.</p>
           <button class="btn primary" type="submit">Send message</button>
         </div>
       </form>
@@ -253,28 +254,72 @@
     });
 
     var status = document.getElementById('form-status');
+    var statusText = document.getElementById('form-status-text');
+    var mailtoBtn = document.getElementById('mailto-btn');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    function endpoint() {
+      var url = form.getAttribute('action') || '';
+      return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url) ? url : '';
+    }
+
+    function showStatus(msg, offerMailto) {
+      statusText.textContent = msg;
+      mailtoBtn.hidden = !offerMailto;
+      status.hidden = false;
+      status.focus();
+    }
+    function setBusy(busy) {
+      submitBtn.disabled = busy;
+      submitBtn.textContent = busy ? 'Sending…' : 'Send message';
+    }
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    // Backup: open the visitor's own email app with the message filled in.
+    mailtoBtn.addEventListener('click', function () {
+      var to = ['rosie.faulkner.eng', 'gmail.com'].join('@');
+      var body = 'Name: ' + val('name') + '\nEmail: ' + val('email') + '\nTopic: ' + val('topic') +
+        '\nCopybara version: ' + (val('version') || '(not given)') + '\nBrowser / OS: ' + (val('browser') || '(not given)') +
+        '\n\n' + val('message');
+      location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Copybara support: ' + (val('topic') || 'Other')) +
+        '&body=' + encodeURIComponent(body);
+    });
+
     form.addEventListener('submit', function (e) {
+      e.preventDefault();
       var bad = Object.keys(rules).filter(function (id) { return !check(id); });
       if (bad.length) {
-        e.preventDefault();
-        status.textContent = bad.length === 1 ? 'Please fix the highlighted field.' : 'Please fix the ' + bad.length + ' highlighted fields.';
+        statusText.textContent = bad.length === 1 ? 'Please fix the highlighted field.' : 'Please fix the ' + bad.length + ' highlighted fields.';
+        mailtoBtn.hidden = true;
         status.hidden = false;
         document.getElementById(bad[0]).focus();
         return;
       }
       status.hidden = true;
-      var topic = document.getElementById('topic').value;
-      document.getElementById('subject').value = 'Copybara support: ' + topic;
-      var btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
+      var url = endpoint();
+      if (!url) {
+        showStatus('The contact form isn’t connected yet. You can still send your message from your email app.', true);
+        return;
+      }
+      var data = new URLSearchParams(new FormData(form));
+      data.set('_js', '1');
+      setBusy(true);
+      // A simple (form-encoded) POST avoids a CORS preflight; Apps Script answers with JSON.
+      fetch(url, { method: 'POST', body: data })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok) { location.href = 'thanks/'; return; }
+          setBusy(false);
+          showStatus(res && res.error === 'busy'
+            ? 'Lots of messages are coming in right now. Please try again in a little while, or send it from your email app.'
+            : 'Sorry, your message didn’t send. Please try again, or send it from your email app.', true);
+        })
+        .catch(function () {
+          setBusy(false);
+          showStatus('Sorry, your message didn’t send. Check your connection and try again, or send it from your email app.', true);
+        });
     });
     // Restore the button if the user comes back with the Back button.
-    window.addEventListener('pageshow', function () {
-      var btn = form.querySelector('button[type="submit"]');
-      btn.disabled = false;
-      btn.textContent = 'Send message';
-    });
+    window.addEventListener('pageshow', function () { setBusy(false); });
   })();
   </script>
 </body>
