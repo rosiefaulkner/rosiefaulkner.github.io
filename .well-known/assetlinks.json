@@ -5,6 +5,9 @@
       "namespace": "android_app",
       "package_name": "com.namethatplane.app",
       "sha256_cert_fingerprints": [
+        "C0:62:58:D6:6C:3B:23:B7:A8:EC:F4:42:7A:8D:2D:EE:BA:9B:D7:9D:4B:BD:5E:21:CF:71:CE:D0:73:8E:2A:E5",
+        "2D:EA:35:CC:C1:6F:5F:CC:00:F5:59:3F:CF:7B:0C:96:77:D6:ED:B8:9E:9A:75:BA:10:D7:8A:49:71:01:89:53",
+        "CD:F6:34:99:9D:22:2E:6F:09:4C:7E:5B:29:E9:EE:0A:B4:5D:F2:D0:12:BB:0B:56:5C:12:6E:4D:6E:44:34:90",
         "B0:73:0C:83:E9:51:BA:04:43:6F:CF:19:74:C5:5F:F2:1C:AD:10:14:D7:C8:2D:21:C6:F2:8C:C2:35:65:BF:F7"
       ]
     }
