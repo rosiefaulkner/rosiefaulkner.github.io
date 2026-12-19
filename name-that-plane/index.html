@@ -3,116 +3,373 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Name That Plane — Aircraft Identification Puzzle</title>
-  <meta name="description" content="Name the mystery aircraft from a real photo. 281 aircraft, Daily Flight, Radar Rush, Survival, Dogfight 1v1, and live Sky Spotter radar. Works offline in Airplane Mode." />
-  <meta name="theme-color" content="#070B10" />
-  <meta property="og:title" content="Name That Plane" />
-  <meta property="og:description" content="Can you name the aircraft from a tight close-up? 281 real planes, daily puzzle, and 1v1 Dogfights. Works offline." />
-  <meta property="og:image" content="https://rosiefaulkner.github.io/name-that-plane/icon-512.png" />
-  <link rel="icon" type="image/png" href="icon-512.png" />
-  <style>
-    :root {
-      --bg: #070B10;
-      --panel: #0E151D;
-      --panel2: #15202B;
-      --border: #22313F;
-      --text: #E6F1F5;
-      --dim: #7D93A3;
-      --green: #3BE38B;
-      --amber: #FFB547;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #10202b 0%, var(--bg) 55%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-    }
-    .card {
-      width: 100%;
-      max-width: 480px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    }
-    .icon {
-      width: 96px;
-      height: 96px;
-      border-radius: 22px;
-      border: 1px solid var(--border);
-    }
-    .eyebrow {
-      margin: 16px 0 6px;
-      font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 2.4px;
-      text-transform: uppercase;
-      color: var(--green);
-    }
-    h1 { margin: 0 0 10px; font-size: 28px; font-weight: 900; }
-    p { margin: 0 0 18px; color: var(--dim); font-size: 15px; line-height: 1.5; }
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin: 0 0 22px;
-      padding: 0;
-      list-style: none;
-    }
-    .pills li {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--panel2);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 800;
-      text-decoration: none;
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
-    .btn.primary { background: var(--green); color: #04120A; }
-    .btn.ghost { background: var(--panel2); color: var(--text); border: 1px solid var(--border); }
-    .foot { margin-top: 14px; font-size: 12px; color: var(--dim); }
-  </style>
-</head>
-<body>
-  <main class="card">
-    <img class="icon" src="icon-512.png" alt="Name That Plane icon" />
-    <div class="eyebrow">Aircraft Puzzle</div>
-    <h1>Name That Plane</h1>
-    <p>Start with a tight photo close-up and deduce the aircraft in six guesses. 281 real planes, Daily Flight, Radar Rush, Survival, Dogfight 1v1, and live Sky Spotter radar.</p>
-    <ul class="pills">
-      <li>281 Real Photos</li>
-      <li>100% Offline Core</li>
-      <li>Daily Wordle-Style Flight</li>
-    </ul>
-    <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.namethatplane.app" rel="noopener">Get it on Google Play</a>
-    <a class="btn ghost" id="open-app" href="namethatplane://">Open app</a>
-    <div class="foot">Works offline in Airplane Mode · Free to play</div>
-  </main>
+  <title>Name That Plane Support — Aircraft Identification Puzzle &amp; Help</title>
+  <meta name="description" content="Help, FAQ, and support for Name That Plane — the offline-ready aircraft identification puzzle with 281 real photos, Daily Flight, Radar Rush, Dogfight 1v1, and live Sky Spotter radar." />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#070B10" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#EEF2F5" media="(prefers-color-scheme: light)" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta property="og:title" content="Name That Plane — Support &amp; Flight Briefing" />
+  <meta property="og:description" content="Tight crop. Six guesses. 281 real aircraft. Works offline in Airplane Mode." />
+  <meta property="og:image" content="https://rosiefaulkner.github.io/name-that-plane/assets/feature-graphic-1024x500.png" />
+  <meta property="og:url" content="https://rosiefaulkner.github.io/name-that-plane/" />
+  <link rel="canonical" href="https://rosiefaulkner.github.io/name-that-plane/" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icon16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icon48.png" />
+  <link rel="apple-touch-icon" href="assets/icon128.png" />
+  <link rel="stylesheet" href="assets/site.css" />
   <script>
     (function () {
-      var params = new URLSearchParams(location.search);
-      var c = params.get('c');
+      var c = new URLSearchParams(location.search).get('c');
       if (c) location.replace('df/?c=' + encodeURIComponent(c));
     })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/icon32.png" srcset="assets/icon32.png 1x, assets/icon128.png 4x" width="32" height="32" alt="" />Name That Plane</a>
+      <nav class="topnav" aria-label="Name That Plane">
+        <a href="#modes">Modes</a>
+        <a href="#help">Help</a>
+        <a href="#contact">Contact</a>
+        <a href="privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-badge">
+        <img class="hero-icon" src="assets/icon-512.png" width="128" height="128" alt="Name That Plane icon: a brushed silver fighter jet inside a glowing green radar reticle" />
+      </div>
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Radar Hub · Support</p>
+        <h1 id="title">Name That Plane</h1>
+        <p class="lede">Start with a tight photo close-up and deduce the mystery aircraft in six guesses. 281 real planes, daily challenges, 1v1 dogfights, and live transponder radar—built to run offline even in Airplane Mode.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.namethatplane.app" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3.6 2.3a1.4 1.4 0 0 0-.6 1.2v17a1.4 1.4 0 0 0 .6 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1zm12.7 12.9-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2.1-.1.1zM16.4 8.7 13.1 12 4.3 3.2c.3-.3.8-.4 1.4-.1l10.7 5.6zm-3.3 3.3 3.3 3.3-10.7 5.6c-.6.3-1.1.2-1.4-.1L13.1 12z"/></svg>
+            Get it on Google Play
+          </a>
+          <a class="btn" href="#contact">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Contact Ground Control
+          </a>
+        </div>
+        <ul class="pills" aria-label="Highlights">
+          <li>281 Real Photos</li>
+          <li>100% Offline Core</li>
+          <li>No Sign-Up Needed</li>
+          <li>Google Play Games</li>
+        </ul>
+      </div>
+    </section>
+
+    <figure class="shot">
+      <img src="assets/feature-graphic-1024x500.png" width="1024" height="500" loading="lazy" alt="Name That Plane feature graphic showing the 6-attribute deduction grid and real aircraft photography" />
+    </figure>
+
+    <section id="modes" aria-labelledby="modes-title">
+      <h2 id="modes-title">
+        <svg class="h-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+        Flight Modes &amp; Leaderboards
+      </h2>
+      <p class="section-lede">Every mode except live Sky Spotter runs completely offline—perfect for long-haul flights or quick coffee-break rounds.</p>
+      <div class="modes">
+        <article class="mode-card">
+          <img src="assets/leaderboard-rush-512.png" width="64" height="64" alt="Radar Rush icon" loading="lazy" />
+          <div>
+            <div class="mode-tag">60s Blitz</div>
+            <h3>Radar Rush</h3>
+            <p>+3s fuel per hit, −2s per miss. Chain streaks for a ×2 → ×3 → ×5 score multiplier.</p>
+          </div>
+        </article>
+        <article class="mode-card">
+          <img src="assets/leaderboard-survival-512.png" width="64" height="64" alt="Survival icon" loading="lazy" />
+          <div>
+            <div class="mode-tag">3 Lives</div>
+            <h3>Survival</h3>
+            <p>Starts with icons like the 747 and climbs into Cold War oddities and rare prototypes.</p>
+          </div>
+        </article>
+        <article class="mode-card">
+          <img src="assets/leaderboard-dogfight-512.png" width="64" height="64" alt="Dogfight 1v1 icon" loading="lazy" />
+          <div>
+            <div class="mode-tag">Head-to-Head</div>
+            <h3>Dogfight 1v1</h3>
+            <p>5 seeded rounds, 15s each. Send a one-tap link so friends fly the exact same 5 planes.</p>
+          </div>
+        </article>
+        <article class="mode-card">
+          <img src="assets/leaderboard-hangar-512.png" width="64" height="64" alt="The Hangar icon" loading="lazy" />
+          <div>
+            <div class="mode-tag">281 Aircraft</div>
+            <h3>The Hangar &amp; Campaigns</h3>
+            <p>Collect 11 curated packs, earn 3★ mastery, and unlock Spotter's Eye tells for every plane.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="help" aria-labelledby="help-title">
+      <h2 id="help-title">
+        <svg class="h-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Pre-flight briefing (FAQ)
+      </h2>
+      <p class="section-lede">Quick answers on gameplay, offline play, Dogfight links, and live radar. Still stuck? <a href="#contact">Send a message</a>.</p>
+
+      <div class="faq">
+        <details open>
+          <summary>How does the 6-attribute deduction grid work?</summary>
+          <div class="answer">
+            <p>You start with a tight close-up of a real aircraft photo and six guesses. Type any name, nickname, or ICAO code (<code>Jumbo</code>, <code>747</code>, and <code>B744</code> all match). Each guess scores six attributes:</p>
+            <div class="attr-row" aria-label="Example feedback cells">
+              <div class="attr-cell hit">✓ Maker<br>Boeing</div>
+              <div class="attr-cell hit">✓ Role<br>Widebody</div>
+              <div class="attr-cell near">≈ Origin<br>Europe</div>
+              <div class="attr-cell near">≈ 1st Flt<br>1988 ▲</div>
+              <div class="attr-cell hit">✓ Engines<br>2× Turbofan</div>
+              <div class="attr-cell miss">✗ Size<br>Heavy ▼</div>
+            </div>
+            <p><strong>✓ Green</strong> is an exact match, <strong>≈ Yellow</strong> is close (same parent company, broad role, region, within 5 years, matching engine count/type, or 1 size class off), and <strong>▲▼</strong> arrows show whether the mystery plane is newer/older, larger/smaller, or has more engines. Tap any cell in the app for a plain-language explanation.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Does Name That Plane work offline or in Airplane Mode?</summary>
+          <div class="answer">
+            <p><strong>Yes.</strong> All 281 aircraft photos, thumbnails, dossiers, Daily Flight, Spotter Campaigns, Radar Rush, Survival, Training, and pass-and-play Dogfights are bundled inside the app and work 100% offline. Only <strong>Sky Spotter</strong> (live ADS-B radar) and Google Play Games cloud sync require an internet connection.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How do Dogfight 1v1 challenge links work?</summary>
+          <div class="answer">
+            <p>Every Dogfight generates a compact deterministic code (<code>DF2-…</code>) representing those exact 5 aircraft and your round scores—no game server required. When you tap <strong>Challenge a friend</strong>, the app shares a link. Friends who have Name That Plane installed jump straight into the challenge; if they don't, the link opens a challenge page with a Play Store button and copyable code.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How does Sky Spotter live radar work? What happens to my location?</summary>
+          <div class="answer">
+            <p>Sky Spotter fetches live airborne transponder traffic within 40 nautical miles from <a href="https://adsb.lol" rel="noopener">adsb.lol</a>. You can either tap one of 15 major airports (no location permission needed) or tap <strong>Use my location</strong>, which requests only approximate (coarse) location and rounds your coordinates to ~11 km (<code>0.1°</code>) before sending them. Nothing is stored.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How do Google Play Games cloud saves and leaderboards work?</summary>
+          <div class="answer">
+            <p>If you sign in with Google Play Games on Android, your Hangar, Flight Miles, streaks, Daily Flight progress, and best scores are backed up to Saved Games in your Google account and merged automatically across devices (keeping the higher scores and combining Hangars). Make sure you're signed in under <strong>Profile → Google Play Games</strong> to submit scores to the four leaderboards.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How do I reset my progress?</summary>
+          <div class="answer">
+            <p>Open the <strong>Profile</strong> tab and tap <strong>Reset progress</strong> at the bottom. If you are signed in to Google Play Games, this clears both your local save and your cloud save.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">
+        <svg class="h-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Contact Ground Control
+      </h2>
+      <p class="section-lede">Found a bug, spotted a photo/spec mistake, or want to suggest an aircraft for the next Hangar wave? Send a message below.</p>
+
+      <!-- Sent to a Google Apps Script web app that emails support (source: /_name-that-plane-support/Code.gs). -->
+      <form class="card" id="support-form" action="PASTE_APPS_SCRIPT_URL_HERE" method="POST" accept-charset="UTF-8">
+        <div class="honey" aria-hidden="true">
+          <label for="honey">Leave this field empty</label>
+          <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-status" id="form-status" role="alert" tabindex="-1" hidden>
+          <p id="form-status-text"></p>
+          <button type="button" class="btn" id="mailto-btn" hidden>Send it from my email app instead</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Name or callsign</label>
+            <input type="text" id="name" name="name" autocomplete="name" required maxlength="120" placeholder="e.g. Maverick" aria-describedby="name-error" />
+            <p class="error" id="name-error"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required maxlength="254" placeholder="pilot@example.com" aria-describedby="email-error" />
+            <p class="error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic" required aria-describedby="topic-error">
+              <option value="">Choose a topic</option>
+              <option>Bug</option>
+              <option>Aircraft suggestion</option>
+              <option>Photo or spec fix</option>
+              <option>Question</option>
+              <option>Feature idea</option>
+              <option>Other</option>
+            </select>
+            <p class="error" id="topic-error"></p>
+          </div>
+          <div class="field">
+            <label for="version">App version <span class="opt">(optional)</span></label>
+            <input type="text" id="version" name="app_version" placeholder="e.g. 1.0.0" maxlength="40" aria-describedby="version-hint" />
+            <p class="hint" id="version-hint">Shown in-app under <strong>Profile → About</strong>.</p>
+          </div>
+          <div class="field full">
+            <label for="device">Device &amp; OS <span class="opt">(optional)</span></label>
+            <input type="text" id="device" name="device_os" placeholder="e.g. Pixel 8 on Android 15" maxlength="160" aria-describedby="device-hint" />
+            <p class="hint" id="device-hint">Prefilled from your browser if possible. Edit if you're writing from another device.</p>
+          </div>
+          <div class="field full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required minlength="10" maxlength="5000" aria-describedby="message-hint message-error" placeholder="What happened, which mode or aircraft you were flying, or what plane you'd love to see added."></textarea>
+            <p class="hint" id="message-hint">If reporting a crash, you can paste the report from the app's "Share error" button.</p>
+            <p class="error" id="message-error"></p>
+          </div>
+        </div>
+
+        <div class="form-foot">
+          <p>Your message is emailed straight to the developer and used only to reply to you. Nothing is stored on this site.</p>
+          <button class="btn primary" type="submit">Transmit message</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Name That Plane · Made with care by Rosie Faulkner</span>
+      <span><a href="privacy/">Privacy policy</a> · <a href="df/">Dogfight 1v1</a> · <a href="https://play.google.com/store/apps/details?id=com.namethatplane.app" rel="noopener">Google Play</a></span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var form = document.getElementById('support-form');
+    if (!form) return;
+    form.setAttribute('novalidate', '');
+
+    // Best-effort device/browser prefill. Runs locally; nothing leaves until submitted.
+    var device = document.getElementById('device');
+    function guessDevice() {
+      var ua = navigator.userAgent, os = 'Unknown OS', br = 'Unknown browser', m;
+      if (/Android/.test(ua)) os = 'Android';
+      else if (/iPhone|iPad|iPod/.test(ua)) os = 'iOS';
+      else if (/CrOS/.test(ua)) os = 'ChromeOS';
+      else if (/Windows NT/.test(ua)) os = 'Windows';
+      else if (/Mac OS X/.test(ua)) os = 'macOS';
+      else if (/Linux/.test(ua)) os = 'Linux';
+      if ((m = ua.match(/Edg\/(\d+)/))) br = 'Edge ' + m[1];
+      else if ((m = ua.match(/Chrome\/(\d+)/))) br = 'Chrome ' + m[1];
+      else if ((m = ua.match(/Firefox\/(\d+)/))) br = 'Firefox ' + m[1];
+      else if ((m = ua.match(/Version\/(\d+).*Safari/))) br = 'Safari ' + m[1];
+      return br + ' on ' + os;
+    }
+    if (device && !device.value) device.value = guessDevice();
+
+    var rules = {
+      name: function (el) { return el.value.trim() ? '' : 'Please enter your name or callsign.'; },
+      email: function (el) {
+        var v = el.value.trim();
+        if (!v) return 'Please enter your email so I can reply.';
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Please enter a valid email address, like pilot@example.com.';
+      },
+      topic: function (el) { return el.value ? '' : 'Please choose a topic.'; },
+      message: function (el) {
+        var v = el.value.trim();
+        if (!v) return 'Please write a message.';
+        return v.length < 10 ? 'Please add a little more detail (at least 10 characters).' : '';
+      }
+    };
+
+    function check(id) {
+      var el = document.getElementById(id), msg = rules[id](el), err = document.getElementById(id + '-error');
+      err.textContent = msg;
+      if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+      return !msg;
+    }
+
+    Object.keys(rules).forEach(function (id) {
+      var el = document.getElementById(id);
+      el.addEventListener('blur', function () { if (el.value || el.hasAttribute('aria-invalid')) check(id); });
+      el.addEventListener('input', function () { if (el.hasAttribute('aria-invalid')) check(id); });
+      el.addEventListener('change', function () { if (el.hasAttribute('aria-invalid')) check(id); });
+    });
+
+    var status = document.getElementById('form-status');
+    var statusText = document.getElementById('form-status-text');
+    var mailtoBtn = document.getElementById('mailto-btn');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    function endpoint() {
+      var url = form.getAttribute('action') || '';
+      return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url) ? url : '';
+    }
+
+    function showStatus(msg, offerMailto) {
+      statusText.textContent = msg;
+      mailtoBtn.hidden = !offerMailto;
+      status.hidden = false;
+      status.focus();
+    }
+    function setBusy(busy) {
+      submitBtn.disabled = busy;
+      submitBtn.textContent = busy ? 'Transmitting…' : 'Transmit message';
+    }
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    mailtoBtn.addEventListener('click', function () {
+      var to = ['rosie.faulkner.eng', 'gmail.com'].join('@');
+      var body = 'Name: ' + val('name') + '\nEmail: ' + val('email') + '\nTopic: ' + val('topic') +
+        '\nApp version: ' + (val('version') || '(not given)') + '\nDevice / OS: ' + (val('device') || '(not given)') +
+        '\n\n' + val('message');
+      location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Name That Plane support: ' + (val('topic') || 'Other')) +
+        '&body=' + encodeURIComponent(body);
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = Object.keys(rules).filter(function (id) { return !check(id); });
+      if (bad.length) {
+        statusText.textContent = bad.length === 1 ? 'Please fix the highlighted field.' : 'Please fix the ' + bad.length + ' highlighted fields.';
+        mailtoBtn.hidden = true;
+        status.hidden = false;
+        document.getElementById(bad[0]).focus();
+        return;
+      }
+      status.hidden = true;
+      var url = endpoint();
+      if (!url) {
+        showStatus('The web support form isn’t connected yet. Tap below to send your message from your email app.', true);
+        return;
+      }
+      var data = new URLSearchParams(new FormData(form));
+      data.set('_js', '1');
+      setBusy(true);
+      fetch(url, { method: 'POST', body: data })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok) { location.href = 'thanks/'; return; }
+          setBusy(false);
+          showStatus(res && res.error === 'busy'
+            ? 'Lots of transmissions are coming in right now. Please try again shortly, or send from your email app.'
+            : 'Sorry, your message didn’t transmit. Please try again, or send from your email app.', true);
+        })
+        .catch(function () {
+          setBusy(false);
+          showStatus('Sorry, your message didn’t transmit. Check your connection and try again, or send from your email app.', true);
+        });
+    });
+    window.addEventListener('pageshow', function () { setBusy(false); });
+  })();
   </script>
 </body>
 </html>
