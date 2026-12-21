@@ -42,10 +42,10 @@
     </section>
 
     <article class="card prose">
-      <div class="callout"><p><strong>In short:</strong> your players, scores and courses stay on your device, and we never receive them. The game shows ads from Google AdMob, which use your device's Advertising ID. Adding a course asks public map services about that course, never about where you are.</p></div>
+      <div class="callout"><p><strong>In short:</strong> your players, scores and courses stay on your device, and we never receive them. Versions of the game with ads get them from Google AdMob, which uses your device's Advertising ID. Adding a course asks public map services about that course, never about where you are.</p></div>
 
     <h2>Overview</h2>
-    <p><strong>SVGA Golf</strong> is designed to respect your privacy. Rounds are played on your device, without an account with us. Some features use the internet: adding a course, live weather, Google Play Games, ads and optional statistics. The Android app is free and shows ads from Google AdMob at a few natural breaks (see <a href="#ads">Advertising</a>). If you choose to turn it on, it also sends a few anonymous game statistics.</p>
+    <p><strong>SVGA Golf</strong> is designed to respect your privacy. Rounds are played on your device, without an account with us. Some features use the internet: adding a course, live weather, Google Play Games, ads and optional statistics. The Android app is free. Some versions of it may show ads from Google AdMob at a few natural breaks (see <a href="#ads">Advertising</a>). If you choose to turn it on, it also sends a few anonymous game statistics.</p>
 
     <h2>Information Stored Locally on Your Device</h2>
     <p>To let you play rounds, track your golf handicap, customize golfers, and build courses, SVGA Golf stores the following data locally inside the app's private storage on your device:</p>
@@ -68,6 +68,7 @@
     </ul>
 
     <h2 id="ads">Advertising (Android app)</h2>
+    <p>Ads are only in versions of the app that Google Play marks “Contains ads”. In those versions:</p>
     <ul>
       <li><strong>Where ads appear:</strong> a full-screen ad may show after you finish a round of 9 or more holes, once you choose what to do next (never after your first round of a session, and at most once every 10 minutes). You can also choose to watch a video ad for extra mulligans when a round's mulligan limit is used up. Ads never appear during play or while a course loads.</li>
       <li><strong>Who serves them:</strong> Google AdMob (Google LLC). To show and measure ads, and to prevent fraud, the AdMob SDK collects and sends to Google your device's Advertising ID, IP address, device and app information (model, operating system, language, app version), and interactions with the ads. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses this data</a>.</li>
@@ -79,7 +80,7 @@
     <ul>
       <li><code>android.permission.INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>: Used for ads, Google Play Games, adding a course, and for optional Live Course Weather, optional Online Multiplayer rooms and optional Anonymous Game Statistics. All game modes can be played offline; ads simply don't show without a connection.</li>
       <li><code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_DATA_SYNC</code>: Used only while a course is being built, to show its progress and let it finish if you switch to another app.</li>
-      <li><code>com.google.android.gms.permission.AD_ID</code>: Used by Google AdMob to show and measure ads.</li>
+      <li><code>com.google.android.gms.permission.AD_ID</code>: Used by Google AdMob to show and measure ads, in versions with ads.</li>
     </ul>
     <p>SVGA Golf does not request access to your camera, microphone, contacts, device GPS location, or phone state.</p>
 
