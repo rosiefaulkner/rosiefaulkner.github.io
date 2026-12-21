@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SVGA Golf Privacy Policy</title>
+  <meta name="description" content="What SVGA Golf stores on your device, what its optional features send, and how ads work." />
+  <link rel="canonical" href="https://rosiefaulkner.github.io/svga-golf/privacy/" />
+  <meta property="og:title" content="SVGA Golf Privacy Policy" />
+  <meta property="og:description" content="What SVGA Golf stores on your device, what its optional features send, and how ads work." />
+  <meta property="og:image" content="https://rosiefaulkner.github.io/svga-golf/assets/feature-graphic-1024x500.jpg" />
+  <meta property="og:url" content="https://rosiefaulkner.github.io/svga-golf/privacy/" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#12291a" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/icon16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/icon48.png" />
+  <link rel="apple-touch-icon" href="../assets/icon180.png" />
+  <link rel="preload" href="../assets/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../support/" aria-label="SVGA Golf support"><img src="../assets/icon48.png" width="32" height="32" alt="" /><b>SVGA</b><span>Golf</span></a>
+      <nav class="topnav" aria-label="SVGA Golf">
+        <a href="../support/">Support</a>
+        <a href="../support/#contact">Contact</a>
+        <a href="../privacy/" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">SVGA Golf</p>
+      <h1 id="title">Privacy policy</h1>
+      <p class="lede">Last updated: December 20, 2026. For SVGA Golf on Android (com.svgagolf.app), by Rosie Faulkner.</p>
+    </section>
+
+    <article class="card prose">
+      <div class="callout"><p><strong>In short:</strong> your players, scores and courses stay on your device, and we never receive them. The game shows ads from Google AdMob, which use your device's Advertising ID. Adding a course asks public map services about that course, never about where you are.</p></div>
+
+    <h2>Overview</h2>
+    <p><strong>SVGA Golf</strong> is designed to respect your privacy. Rounds are played on your device, without an account with us. Some features use the internet: adding a course, live weather, Google Play Games, ads and optional statistics. The Android app is free and shows ads from Google AdMob at a few natural breaks (see <a href="#ads">Advertising</a>). If you choose to turn it on, it also sends a few anonymous game statistics.</p>
+
+    <h2>Information Stored Locally on Your Device</h2>
+    <p>To let you play rounds, track your golf handicap, customize golfers, and build courses, SVGA Golf stores the following data locally inside the app's private storage on your device:</p>
+    <ul>
+      <li><strong>Player Profiles &amp; Scorecards:</strong> Player nicknames you enter, round scores, golf statistics, and calculated handicap indexes.</li>
+      <li><strong>Saved Rounds &amp; Replays:</strong> In-progress round states and deterministic shot replay files for resuming rounds or racing against your own ghost ball.</li>
+      <li><strong>Custom Courses &amp; Golfer Appearance:</strong> Courses built or imported in the Course Designer and custom golfer appearance settings. Any file or image selected via your device's system file picker is processed <strong>entirely on your device</strong> and is never uploaded.</li>
+      <li><strong>App Settings:</strong> Display, audio, control, and accessibility preferences.</li>
+    </ul>
+    <p>We never receive this data. It leaves your device only if you share it (such as a tournament code, which holds the event's settings and nothing about you), if you join an optional online multiplayer room where one is offered, or through <strong>Android's own backup</strong>: if you have that on, Android keeps a copy of the app's data in your Google account, to bring it back on a new phone. You control this in your device's settings (Settings &gt; Google &gt; Backup).</p>
+
+    <h2 id="network">Network Features</h2>
+    <p>Besides ads (see <a href="#ads">Advertising</a>), SVGA Golf makes network connections only for these features:</p>
+    <ul>
+      <li><strong>Add a course (when you search for or build a golf course):</strong> What you type in the search box is sent to a public map search service (Photon, by komoot) and to public servers for OpenStreetMap data (Nominatim and Overpass) to find golf courses. For a course you added earlier, the game may ask Photon once for the name of the town it is in. To build the course, the game downloads map, elevation, land cover, tree height and aerial photo data for <strong>the golf course's</strong> area from public data services: OpenStreetMap data servers, open elevation tiles on Amazon Web Services, Esri, EOX, and the mapping agencies of the country the course is in (for example USGS in the United States). Like any website you visit, these services see your IP address and which area was asked for. <strong>Your own location is never requested or sent</strong>, nor is your name or any identifier. We don't receive or keep your searches. While a course builds, Android may show a notification with its progress.</li>
+      <li><strong>Google Play Games (Android):</strong> When the game starts, Google Play Games Services may sign you in with your Play Games account. The game reads only your Play Games <strong>display name</strong>, to use as your player name on your device. We don't receive it. Google handles the sign-in under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
+      <li><strong>Live Course Weather (Off by default):</strong> Requests current weather conditions for the virtual golf course's fixed coordinates from a public weather API. Your personal or device GPS location is never requested, accessed, or transmitted.</li>
+      <li><strong>Online Multiplayer Rooms (Optional):</strong> When joining a room by code, transmits your chosen display name, room code, quick-chat selections, and deterministic shot inputs over HTTPS/WebSocket solely to synchronize that match.</li>
+      <li><strong>Anonymous Game Statistics (Off unless you turn it on):</strong> The game asks once; when on (<em>Settings &gt; Share anonymous statistics</em>), it sends over HTTPS to Google Analytics (Measurement Protocol, no SDK) that the app was opened, and for each round the course name, kind of round, holes and players, holes played, score relative to par and mulligans taken, with only a random number made for this installation. No name, account, contacts, location, device identifier or Advertising ID is sent, and it is never used for advertising. Turning it off stops all statistics and deletes the random number; Google Analytics deletes the anonymous events after its retention period (2 months).</li>
+    </ul>
+
+    <h2 id="ads">Advertising (Android app)</h2>
+    <ul>
+      <li><strong>Where ads appear:</strong> a full-screen ad may show after you finish a round of 9 or more holes, once you choose what to do next (never after your first round of a session, and at most once every 10 minutes). You can also choose to watch a video ad for extra mulligans when a round's mulligan limit is used up. Ads never appear during play or while a course loads.</li>
+      <li><strong>Who serves them:</strong> Google AdMob (Google LLC). To show and measure ads, and to prevent fraud, the AdMob SDK collects and sends to Google your device's Advertising ID, IP address, device and app information (model, operating system, language, app version), and interactions with the ads. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses this data</a>.</li>
+      <li><strong>Your choices:</strong> where the law requires it (for example in the EEA, the UK and some US states), the app shows Google's consent form before any ad, and <em>Settings &gt; Ad privacy choices</em> lets you change your choice later. Without consent, ads are not personalised. You can also reset or delete your Advertising ID in your device's settings.</li>
+      <li>Ads are not personalised for, or directed at, children.</li>
+    </ul>
+
+    <h2>Android Permissions</h2>
+    <ul>
+      <li><code>android.permission.INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>: Used for ads, Google Play Games, adding a course, and for optional Live Course Weather, optional Online Multiplayer rooms and optional Anonymous Game Statistics. All game modes can be played offline; ads simply don't show without a connection.</li>
+      <li><code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_DATA_SYNC</code>: Used only while a course is being built, to show its progress and let it finish if you switch to another app.</li>
+      <li><code>com.google.android.gms.permission.AD_ID</code>: Used by Google AdMob to show and measure ads.</li>
+    </ul>
+    <p>SVGA Golf does not request access to your camera, microphone, contacts, device GPS location, or phone state.</p>
+
+    <h2>Data Sharing &amp; Third Parties</h2>
+    <p>We do not sell, rent or trade personal data, and we receive no personal data from ads: AdMob reports to us only totals. Third parties: Google AdMob, for ads (see <a href="#ads">Advertising</a>), and Google Analytics, only for the optional anonymous statistics if you turn them on. Google Play Games and the public map and data services are used as described under <a href="#network">Network Features</a>.</p>
+
+    <h2>Data Retention &amp; Deletion</h2>
+    <p>You control all locally stored data at all times. You can delete individual profiles from the in-game <strong>Players</strong> screen, delete courses from <strong>Courses</strong>, or erase all data permanently by clearing app storage or uninstalling SVGA Golf.</p>
+
+    <h2>Support Form</h2>
+    <p>If you write to us through the <a href="../support/#contact">support form</a>, your name, email address, message and any details you add (course, game version, device) are sent through Google Apps Script to the developer's Gmail inbox, and used only to answer you and fix the problem. Ask in a message to have it deleted.</p>
+
+    <h2>Children's Privacy</h2>
+    <p>SVGA Golf is a sports simulation game for a general audience aged 13 and over, is not directed at children, and does not knowingly collect personal information from children under 13 (or the applicable age of digital consent).</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be on this page with a new date.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy? Use the <a href="../support/#contact">SVGA Golf support form</a>.</p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap"><div class="inner">
+      <span>SVGA Golf · Made by Rosie Faulkner</span>
+      <span><a href="../support/">Support</a> · <a href="../privacy/">Privacy policy</a></span>
+    </div></div>
+  </footer>
+</body>
+</html>
