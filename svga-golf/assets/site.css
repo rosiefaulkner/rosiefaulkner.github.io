@@ -155,7 +155,7 @@ footer .inner { width: 100%; border-top: 1px solid var(--rim); padding-top: 18px
   .form-foot .btn { width: 100%; }
 }
 /* Phones: the icon alone stands for the name, so the four links fit. */
-@media (max-width: 500px) { .brand b, .brand span { display: none; } }
+@media (max-width: 540px) { .brand b, .brand span { display: none; } }
 @media (max-width: 440px) {
   .topbar .wrap { gap: 4px; padding: 8px; }
   .topnav { gap: 0; }
