@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rosiefaulkner.github.io/copybara/sitemap.xml
+Sitemap: https://rosiefaulkner.github.io/name-that-plane/sitemap.xml
+Sitemap: https://rosiefaulkner.github.io/pond-snap/sitemap.xml
+Sitemap: https://rosiefaulkner.github.io/svga-golf/sitemap.xml
