@@ -39,14 +39,14 @@
     <section class="hero" aria-labelledby="title">
       <p class="eyebrow">SVGA Golf</p>
       <h1 id="title">Privacy policy</h1>
-      <p class="lede">Last updated: December 20, 2026. For SVGA Golf on Android (com.svgagolf.app), by Rosie Faulkner.</p>
+      <p class="lede">Last updated: December 24, 2026. For SVGA Golf on Android (com.svgagolf.app), by Rosie Faulkner.</p>
     </section>
 
     <article class="card prose">
-      <div class="callout"><p><strong>In short:</strong> your players, scores and courses stay on your device, and we never receive them. Versions of the game with ads get them from Google AdMob, which uses your device's Advertising ID. Adding a course asks public map services about that course, never about where you are.</p></div>
+      <div class="callout"><p><strong>In short:</strong> your players, scores and courses stay on your device, and we never receive them unless you choose to share game statistics, which include the course and score of each round but no names. Versions of the game with ads get them from Google AdMob, which uses your device's Advertising ID. Adding a course asks public map services about that course, never about where you are.</p></div>
 
     <h2>Overview</h2>
-    <p><strong>SVGA Golf</strong> is designed to respect your privacy. Rounds are played on your device, without an account with us. Some features use the internet: adding a course, live weather, Google Play Games, ads and optional statistics. The Android app is free. Some versions of it may show ads from Google AdMob at a few natural breaks (see <a href="#ads">Advertising</a>). If you choose to turn it on, it also sends a few anonymous game statistics.</p>
+    <p><strong>SVGA Golf</strong> is designed to respect your privacy. Rounds are played on your device, without an account with us. Some features use the internet: adding a course, live weather, Google Play Games, ads and optional statistics. The Android app is free. Some versions of it may show ads from Google AdMob at a few natural breaks (see <a href="#ads">Advertising</a>). If you choose to turn it on, it also sends game statistics.</p>
 
     <h2>Information Stored Locally on Your Device</h2>
     <p>To let you play rounds, track your golf handicap, customize golfers, and build courses, SVGA Golf stores the following data locally inside the app's private storage on your device:</p>
@@ -56,7 +56,7 @@
       <li><strong>Custom Courses &amp; Golfer Appearance:</strong> Courses built or imported in the Course Designer and custom golfer appearance settings. Any file or image selected via your device's system file picker is processed <strong>entirely on your device</strong> and is never uploaded.</li>
       <li><strong>App Settings:</strong> Display, audio, control, and accessibility preferences.</li>
     </ul>
-    <p>We never receive this data. It leaves your device only if you share it (such as a tournament code, which holds the event's settings and nothing about you), if you join an optional online multiplayer room where one is offered, or through <strong>Android's own backup</strong>: if you have that on, Android keeps a copy of the app's data in your Google account, to bring it back on a new phone. You control this in your device's settings (Settings &gt; Google &gt; Backup).</p>
+    <p>We never receive this data, except the round results in the game statistics, and only if you turn those on (Game Statistics, below). Otherwise it leaves your device only if you share it (such as a tournament code, which holds the event's settings and nothing about you), if you join an optional online multiplayer room where one is offered, or through <strong>Android's own backup</strong>: if you have that on, Android keeps a copy of the app's data in your Google account, to bring it back on a new phone. You control this in your device's settings (Settings &gt; Google &gt; Backup).</p>
 
     <h2 id="network">Network Features</h2>
     <p>Besides ads (see <a href="#ads">Advertising</a>), SVGA Golf makes network connections only for these features:</p>
@@ -65,7 +65,7 @@
       <li><strong>Google Play Games (Android):</strong> When the game starts, Google Play Games Services may sign you in with your Play Games account. The game reads only your Play Games <strong>display name</strong>, to use as your player name on your device. We don't receive it. Google handles the sign-in under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
       <li><strong>Live Course Weather (Off by default):</strong> Requests current weather conditions for the virtual golf course's fixed coordinates from a public weather API. Your personal or device GPS location is never requested, accessed, or transmitted.</li>
       <li><strong>Online Multiplayer Rooms (Optional):</strong> When joining a room by code, transmits your chosen display name, room code, quick-chat selections, and deterministic shot inputs over HTTPS/WebSocket solely to synchronize that match.</li>
-      <li><strong>Anonymous Game Statistics (Off unless you turn it on):</strong> The game asks once; when on (<em>Settings &gt; Share anonymous statistics</em>), it sends over HTTPS to Google Analytics (Measurement Protocol, no SDK) that the app was opened, and for each round the course name, kind of round, holes and players, holes played, score relative to par and mulligans taken, with only a random number made for this installation. No name, account, contacts, location, device identifier or Advertising ID is sent, and it is never used for advertising. Turning it off stops all statistics and deletes the random number; Google Analytics deletes the anonymous events after its retention period (2 months).</li>
+      <li><strong>Game Statistics (Off unless you turn it on):</strong> The game asks once; "No thanks" means nothing is collected or sent. When on (<em>Settings &gt; Share game statistics</em>), the Android app sends us statistics through Google Analytics for Firebase, over HTTPS: that the app was opened and for how long, and for each round the course name, kind of round, holes and players, holes played, score relative to par and mulligans taken. Google Analytics adds your device model, Android version, language, app version, where the app was installed from, and your rough location (country, region or city, worked out from your internet address), with a random ID made for this installation. No name, account, email, contacts, GPS location or Advertising ID is sent, and it is never used for advertising. Turning it off stops all statistics and deletes the random ID from your device; Google Analytics deletes the events after its retention period (2 months). See <a href="https://policies.google.com/technologies/partner-sites">how Google uses this data</a>.</li>
     </ul>
 
     <h2 id="ads">Advertising (Android app)</h2>
@@ -79,14 +79,14 @@
 
     <h2>Android Permissions</h2>
     <ul>
-      <li><code>android.permission.INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>: Used for ads, Google Play Games, adding a course, and for optional Live Course Weather, optional Online Multiplayer rooms and optional Anonymous Game Statistics. All game modes can be played offline; ads simply don't show without a connection.</li>
+      <li><code>android.permission.INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>: Used for ads, Google Play Games, adding a course, and for optional Live Course Weather, optional Online Multiplayer rooms and optional Game Statistics. All game modes can be played offline; ads simply don't show without a connection.</li>
       <li><code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_DATA_SYNC</code>: Used only while a course is being built, to show its progress and let it finish if you switch to another app.</li>
       <li><code>com.google.android.gms.permission.AD_ID</code>: Used by Google AdMob to show and measure ads, in versions with ads.</li>
     </ul>
     <p>SVGA Golf does not request access to your camera, microphone, contacts, device GPS location, or phone state.</p>
 
     <h2>Data Sharing &amp; Third Parties</h2>
-    <p>We do not sell, rent or trade personal data, and we receive no personal data from ads: AdMob reports to us only totals. Third parties: Google AdMob, for ads (see <a href="#ads">Advertising</a>), and Google Analytics, only for the optional anonymous statistics if you turn them on. Google Play Games and the public map and data services are used as described under <a href="#network">Network Features</a>.</p>
+    <p>We do not sell, rent or trade personal data, and we receive no personal data from ads: AdMob reports to us only totals. Third parties: Google AdMob, for ads (see <a href="#ads">Advertising</a>), and Google Analytics, only for the optional game statistics if you turn them on. Google Play Games and the public map and data services are used as described under <a href="#network">Network Features</a>.</p>
 
     <h2>Data Retention &amp; Deletion</h2>
     <p>You control all locally stored data at all times. You can delete individual profiles from the in-game <strong>Players</strong> screen, delete courses from <strong>Courses</strong>, or erase all data permanently by clearing app storage or uninstalling SVGA Golf.</p>
