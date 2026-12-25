@@ -52,7 +52,7 @@ img { max-width: 100%; height: auto; }
 .brand span { font-weight: 300; }
 .brand img { width: 32px; height: 32px; border-radius: 8px; }
 .topnav { display: flex; gap: 2px; }
-.topnav a { font: 600 1.02rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); text-decoration: none; padding: 12px 14px; border-radius: 999px; }
+.topnav a { font: 600 1.02rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); text-decoration: none; padding: 12px 14px; border-radius: 999px; white-space: nowrap; }
 .topnav a:hover { background: var(--fill-hover); color: var(--text); }
 .topnav a[aria-current="page"] { color: var(--gold); background: var(--fill); }
 
@@ -154,7 +154,13 @@ footer .inner { width: 100%; border-top: 1px solid var(--rim); padding-top: 18px
   .topnav a { padding: 12px 9px; font-size: .96rem; }
   .form-foot .btn { width: 100%; }
 }
-@media (max-width: 400px) { .brand b, .brand span { display: none; } }
+/* Phones: the icon alone stands for the name, so the four links fit. */
+@media (max-width: 500px) { .brand b, .brand span { display: none; } }
+@media (max-width: 360px) {
+  .topbar .wrap { gap: 4px; padding: 8px; }
+  .topnav { gap: 0; }
+  .topnav a { padding: 12px 6px; font-size: .88rem; letter-spacing: .03em; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { body::before { display: none; } body { color: #000; } .topbar, footer { display: none; } .card { background: none; border: 0; box-shadow: none; } .prose p, .prose li, .prose strong, .prose h2 { color: #000; } }
 code { font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
