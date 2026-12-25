@@ -161,6 +161,7 @@ footer .inner { width: 100%; border-top: 1px solid var(--rim); padding-top: 18px
   .topnav { gap: 0; }
   .topnav a { padding: 12px 6px; font-size: .88rem; letter-spacing: .03em; }
 }
+@media (max-width: 340px) { .topnav a { padding: 12px 3px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { body::before { display: none; } body { color: #000; } .topbar, footer { display: none; } .card { background: none; border: 0; box-shadow: none; } .prose p, .prose li, .prose strong, .prose h2 { color: #000; } }
 code { font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
