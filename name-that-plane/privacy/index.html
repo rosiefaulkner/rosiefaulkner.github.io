@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy · Name That Plane</title>
-  <meta name="description" content="Name That Plane privacy policy: no own servers, no custom analytics or tracking. Progress stays on your device, with optional Google Play Games cloud backup and coarse Sky Spotter radar." />
+  <meta name="description" content="Name That Plane privacy policy: no own servers, progress stays on your device, with optional Google Play Games cloud backup, coarse Sky Spotter radar, Google AdMob, and Google Analytics." />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#070B10" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#EEF2F5" media="(prefers-color-scheme: light)" />
@@ -14,6 +14,13 @@
   <link rel="icon" type="image/png" sizes="48x48" href="../assets/icon48.png" />
   <link rel="apple-touch-icon" href="../assets/icon128.png" />
   <link rel="stylesheet" href="../assets/site.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H9VZ3JHK5N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-H9VZ3JHK5N');
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,11 +41,11 @@
     <section>
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Name That Plane</p>
       <h1>Privacy Policy</h1>
-      <p class="lede">Last updated: December 9, 2026</p>
+      <p class="lede">Last updated: December 24, 2026</p>
 
       <article class="card prose">
         <div class="callout">
-          <strong>Flight Summary:</strong> Name That Plane does not run its own servers and does not sell or share personal information. Your Hangar, streaks, and scores stay on your device—data only leaves your phone through Google AdMob, Google Play Games (if you sign in), and Sky Spotter (when you request live radar), as explained below.
+          <strong>Flight Summary:</strong> Name That Plane does not run its own servers and does not sell personal information. Your Hangar, streaks, and scores stay on your device—data only leaves your phone through Google AdMob, Google Analytics, Google Play Games (if you sign in), and Sky Spotter (when you request live radar), as explained below.
         </div>
 
         <h2>Your progress is stored on your device</h2>
@@ -52,8 +59,8 @@
         <p>The app shows ads from Google AdMob: rewarded video ads you choose to watch for an in-game bonus (such as keeping a streak, an extra life, extra fuel, or doubled miles), plus occasional full-screen ads between Radar Rush or Survival runs. There are no banner ads, and no ads interrupt a round, the Daily Flight, Training, or a Dogfight.</p>
         <p>To serve and measure ads, Google's Mobile Ads SDK collects device information such as your IP address, advertising ID, and ad interactions, as described in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites or apps that use its services</a>. In the EEA, the UK, Switzerland, and other regions that require it, the app asks for your consent first, and <strong>Profile → Ad privacy choices</strong> lets you change it anytime. You can also reset or delete your advertising ID in your device settings. Ads are limited to content rated suitable for general audiences.</p>
 
-        <h2>No analytics or tracking of our own</h2>
-        <p>Apart from the AdMob SDK, Name That Plane has no analytics, crash-reporting SDKs, or third-party trackers. If an unexpected error occurs, the crash screen lets you view and optionally share the diagnostic text yourself.</p>
+        <h2>Analytics (Google Analytics)</h2>
+        <p>The Android app uses <strong>Google Analytics for Firebase</strong>, and the Name That Plane support and challenge web pages use <strong>Google Analytics</strong> (<code>gtag.js</code>), to understand aggregate usage such as which game modes are played, round completions, and Play Store link clicks. Google Analytics collects app-instance or cookie identifiers, coarse IP-derived region, device information, and interaction events under the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. In regions where consent is required, analytics collection in the app follows the consent choice you set (changeable under <strong>Profile → Ad privacy choices</strong>).</p>
 
         <h2>Sky Spotter (optional approximate location)</h2>
         <p>Only if you tap <strong>Use my location</strong> in Sky Spotter, the app requests <strong>approximate (coarse) location</strong>—never precise or background location. Before anything is sent, your position is rounded to about 11 km (<code>0.1°</code>). That rounded position—or the fixed coordinates of an airport you choose instead—is sent to the live flight-data provider (<a href="https://adsb.lol" rel="noopener">adsb.lol</a>) to list aircraft within 40 nautical miles.</p>
@@ -68,7 +75,7 @@
         </ul>
 
         <h2>Children</h2>
-        <p>The app is suitable for all ages. Apart from the ad data described above collected by Google through the AdMob SDK, it collects no data beyond the optional, coarse Sky Spotter location, which is never stored.</p>
+        <p>The app is suitable for all ages. Apart from the ad and analytics data described above collected by Google through the AdMob and Google Analytics SDKs, it collects no data beyond the optional, coarse Sky Spotter location, which is never stored.</p>
 
         <h2>Changes</h2>
         <p>If this policy changes, the updated version will be published at this same address with a new "Last updated" date.</p>

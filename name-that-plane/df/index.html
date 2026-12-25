@@ -10,6 +10,13 @@
   <meta property="og:description" content="Same 5 mystery aircraft, 15 seconds each. Tap to fly this Dogfight challenge!" />
   <meta property="og:image" content="https://rosiefaulkner.github.io/name-that-plane/assets/icon-512.png" />
   <link rel="icon" type="image/png" href="../assets/icon32.png" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H9VZ3JHK5N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-H9VZ3JHK5N');
+  </script>
   <style>
     :root {
       --bg: #070B10;
@@ -111,8 +118,8 @@
       <div class="score-sub" id="score-sub"></div>
     </div>
 
-    <a class="btn primary" id="open-app" href="namethatplane://df">Open in Name That Plane</a>
-    <a class="btn amber" href="https://play.google.com/store/apps/details?id=com.namethatplane.app" rel="noopener">Get Name That Plane on Google Play</a>
+    <a class="btn primary" id="open-app" href="namethatplane://df" onclick="typeof gtag==='function'&&gtag('event','dogfight_open_app_click')">Open in Name That Plane</a>
+    <a class="btn amber" href="https://play.google.com/store/apps/details?id=com.namethatplane.app" rel="noopener" onclick="typeof gtag==='function'&&gtag('event','play_store_click',{source:'dogfight_challenge'})">Get Name That Plane on Google Play</a>
     <button class="btn ghost" type="button" id="copy-btn" hidden>Copy challenge code</button>
     <div class="code-box" id="code-box" hidden></div>
 

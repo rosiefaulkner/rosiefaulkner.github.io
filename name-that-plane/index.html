@@ -20,7 +20,12 @@
   <link rel="icon" type="image/png" sizes="48x48" href="assets/icon48.png" />
   <link rel="apple-touch-icon" href="assets/icon128.png" />
   <link rel="stylesheet" href="assets/site.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H9VZ3JHK5N"></script>
   <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-H9VZ3JHK5N');
     (function () {
       var c = new URLSearchParams(location.search).get('c');
       if (c) location.replace('df/?c=' + encodeURIComponent(c));
@@ -52,7 +57,7 @@
         <h1 id="title">Name That Plane</h1>
         <p class="lede">Start with a tight photo close-up and deduce the mystery aircraft in six guesses. 281 real planes, daily challenges, 1v1 dogfights, and live transponder radar—built to run offline even in Airplane Mode.</p>
         <div class="actions">
-          <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.namethatplane.app" rel="noopener">
+          <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.namethatplane.app" rel="noopener" onclick="typeof gtag==='function'&&gtag('event','play_store_click',{source:'support_hero'})">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3.6 2.3a1.4 1.4 0 0 0-.6 1.2v17a1.4 1.4 0 0 0 .6 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1zm12.7 12.9-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2.1-.1.1zM16.4 8.7 13.1 12 4.3 3.2c.3-.3.8-.4 1.4-.1l10.7 5.6zm-3.3 3.3 3.3 3.3-10.7 5.6c-.6.3-1.1.2-1.4-.1L13.1 12z"/></svg>
             Get it on Google Play
           </a>
