@@ -84,7 +84,7 @@
         <details class="faq-item">
           <summary>Where is my data stored and are my Body Focus photos private?</summary>
           <div class="faq-body">
-            <p>Your workout logs, weights, food entries, and settings are stored locally on your device. Body Focus photos are encrypted on-device and are only sent for cloud analysis if you explicitly opt in. Read the full details in our <a href="./privacy.html">Privacy Policy</a>.</p>
+            <p>Your workout logs, weights, food entries, and settings are stored locally on your device. Body Focus and meal photos are analysed on your phone and are never uploaded; Body Focus photos are also encrypted on the device. Read the full details in our <a href="./privacy.html">Privacy Policy</a>.</p>
           </div>
         </details>
         <details class="faq-item">
@@ -124,13 +124,13 @@
       <div class="section-head">
         <p class="overline">Contact Us</p>
         <h2 id="contact-title">Send Support &amp; Feedback</h2>
-        <p>Spotted a bug, need help with a workout or program, or have a feature idea? Messages go directly to <a href="mailto:rosie.faulkner.eng@gmail.com">rosie.faulkner.eng@gmail.com</a>.</p>
+        <p>Spotted a bug, need help with a workout or program, or have a feature idea? Send a message below and it goes straight to the developer.</p>
       </div>
 
       <form
         class="card card-accent"
         id="support-form"
-        action="https://script.google.com/macros/s/AKfycbwQC8GnVb-7lPNACEzLL9QDBSu6C2W-UzOT1FjoSCwYjawIfI09D70ALdjbbyxXGao/exec"
+        action="https://script.google.com/macros/s/AKfycbyGFALo_9NuEW6d7mf3g06kdAvnNTT9s4MYg2jcDq8ZTK8IXkuXiFHXqjt7fyfvSNjp/exec"
         method="POST"
         accept-charset="UTF-8"
       >
@@ -143,7 +143,6 @@
 
         <div class="form-status" id="form-status" role="alert" tabindex="-1" hidden>
           <p id="form-status-text"></p>
-          <button type="button" class="btn" id="mailto-btn" hidden>Send from my email app instead</button>
         </div>
 
         <div class="form-grid">
@@ -279,12 +278,10 @@
 
     var statusBox = document.getElementById('form-status');
     var statusText = document.getElementById('form-status-text');
-    var mailtoBtn = document.getElementById('mailto-btn');
     var submitBtn = document.getElementById('submit-btn');
 
     function showStatus(msg, offerMailto) {
       statusText.textContent = msg;
-      mailtoBtn.hidden = !offerMailto;
       statusBox.hidden = false;
       statusBox.focus();
     }
@@ -298,18 +295,6 @@
       return document.getElementById(id).value.trim();
     }
 
-    mailtoBtn.addEventListener('click', function () {
-      var to = ['rosie.faulkner.eng', 'gmail.com'].join('@');
-      var body = 'Name: ' + val('name') +
-        '\nEmail: ' + val('email') +
-        '\nTopic: ' + val('topic') +
-        '\nApp version: ' + (val('version') || '(not given)') +
-        '\nDevice / OS: ' + (val('device') || '(not given)') +
-        '\n\n' + val('message');
-      location.href = 'mailto:' + to +
-        '?subject=' + encodeURIComponent('FreeSet Support: ' + (val('topic') || 'General')) +
-        '&body=' + encodeURIComponent(body);
-    });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -329,7 +314,7 @@
       statusBox.hidden = true;
       var url = form.getAttribute('action') || '';
       if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) {
-        showStatus('The web support form is not configured yet. Tap below to send from your email app.', true);
+        showStatus('The support form isn\u2019t available right now. Please try again later.', true);
         return;
       }
 
@@ -354,17 +339,17 @@
             return;
           }
           setBusy(false);
-          var isBusy = p && p.error === 'busy';
+          var isBusy = p && (p.error === 'busy' || p.error === 'rate_limited');
           showStatus(
             isBusy
-              ? 'Many messages are coming in right now. Please try again shortly, or send from your email app.'
-              : 'Sorry, your message could not be sent. Please try again, or send from your email app.',
+              ? 'Many messages are coming in right now. Please try again in a little while.'
+              : 'Sorry, your message could not be sent. Please try again in a little while.',
             true
           );
         })
         .catch(function () {
           setBusy(false);
-          showStatus('Sorry, your message could not be sent. Check your connection and try again, or send from your email app.', true);
+          showStatus('Sorry, your message could not be sent. Check your connection and try again.', true);
         });
     });
 
