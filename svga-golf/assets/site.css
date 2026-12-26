@@ -1,4 +1,4 @@
-/* SVGA Golf site: the game's own menu look (GlassTheme, Glass, MenuStyle, MenuHome).
+/* Open Golf 3D site: the game's own menu look (GlassTheme, Glass, MenuStyle, MenuHome).
    Inter for text and Barlow Condensed for titles, both SIL OFL, as the game ships them. */
 @font-face { font-family: "Inter"; src: url("InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Barlow Condensed"; src: url("BarlowCondensed-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }

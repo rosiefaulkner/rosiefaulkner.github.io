@@ -1,5 +1,5 @@
 /**
- * SVGA Golf support form → email.
+ * Open Golf 3D support form → email.
  *
  * A Google Apps Script web app that receives the support form on
  * https://rosiefaulkner.github.io/svga-golf/support/ and emails it to SUPPORT_TO
@@ -61,7 +61,7 @@ function handle_(p) {
 
   var html =
     '<div style="font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0D1A24">' +
-    '<h2 style="margin:0 0 12px;color:#1E6B3A">SVGA Golf support: ' + esc_(f.topic) + '</h2>' +
+    '<h2 style="margin:0 0 12px;color:#1E6B3A">Open Golf 3D support: ' + esc_(f.topic) + '</h2>' +
     '<table cellpadding="8" style="border-collapse:collapse;margin-bottom:16px">' +
     rows.map(function (r) {
       return '<tr><th align="left" style="border:1px solid #C9D3DB;background:#EEF2F5">' + esc_(r[0]) +
@@ -77,8 +77,8 @@ function handle_(p) {
   MailApp.sendEmail({
     to: SUPPORT_TO,
     replyTo: f.email,
-    name: 'SVGA Golf Support Form',
-    subject: 'SVGA Golf support: ' + f.topic + ' from ' + f.name,
+    name: 'Open Golf 3D Support Form',
+    subject: 'Open Golf 3D support: ' + f.topic + ' from ' + f.name,
     body: text,
     htmlBody: html
   });
@@ -118,7 +118,7 @@ function page_(result) {
     : '<h1>Sorry, that didn’t send.</h1><p>Please go back, check the form and try again.</p><p><a href="' + back + 'support/#contact" target="_top">Back to the form</a></p>';
   return HtmlService.createHtmlOutput(
     '<div style="font:16px/1.6 system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 20px">' + body + '</div>'
-  ).setTitle('SVGA Golf support');
+  ).setTitle('Open Golf 3D support');
 }
 
 // Run this once from the Apps Script editor to authorize Gmail sending and test delivery.
@@ -126,6 +126,6 @@ function sendTestEmail() {
   return handle_({
     name: 'Apps Script test', email: SUPPORT_TO, topic: 'Question',
     course: 'Kettle Hollow, hole 1', app_version: '1.0.464', device_os: 'Apps Script editor',
-    message: 'This is a test from sendTestEmail(). If you can read this, the SVGA Golf support form can send email.'
+    message: 'This is a test from sendTestEmail(). If you can read this, the Open Golf 3D support form can send email.'
   });
 }

@@ -1,4 +1,4 @@
-# SVGA Golf support form backend
+# Open Golf 3D support form backend
 
 The form at https://rosiefaulkner.github.io/svga-golf/support/#contact posts to a Google Apps Script
 web app (`Code.gs`), which emails each message to `rosie.faulkner.eng@gmail.com` from your own
@@ -9,7 +9,7 @@ This folder starts with `_`, so GitHub Pages (Jekyll) does not publish it.
 ## One-time setup
 
 1. Open https://script.google.com signed in with the Gmail account that should send emails.
-2. Click **New project** and name it `SVGA Golf support form`.
+2. Click **New project** and name it `Open Golf 3D support form`.
 3. Replace `Code.gs` with the contents of `Code.gs` from this folder and press **⌘S**.
 4. Select **sendTestEmail** in the toolbar and click **Run** → grant permissions → verify the test email arrives at `rosie.faulkner.eng@gmail.com`.
 5. Click **Deploy → New deployment** → type **Web app**:
