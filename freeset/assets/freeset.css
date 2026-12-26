@@ -668,6 +668,8 @@ textarea {
 /* Privacy Policy Document */
 .policy-article {
   display: grid;
+  /* minmax(0, 1fr) lets the wide data table scroll inside its box instead of widening every card on phones. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
